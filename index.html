@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#FF6B35">
+    <meta name="description" content="Benotude - Plateforme d'entraide pour partager des livres entre étudiants ESP">
+    
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Benotude">
+    <title>Benotude - Plateforme d'entraide ESP</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/messaging.css">
+</head>
+<body>
+    <!-- Bannière PWA -->
+    <div id="install-banner" class="install-banner" style="display: none;" role="alert">
+        <div class="install-content">
+            <div class="install-icon">📱</div>
+            <div class="install-text">
+                <strong>Installer Benotude</strong>
+                <p>Accédez rapidement à l'application depuis votre écran d'accueil</p>
+            </div>
+            <button id="install-button" class="install-btn" aria-label="Installer">Installer</button>
+            <button id="dismiss-install" class="dismiss-btn" aria-label="Fermer">✕</button>
+        </div>
+    </div>
+    <!-- Indicateur hors-ligne -->
+    <div id="offline-indicator" class="offline-indicator" style="display: none;" role="status">
+        <span>📡</span> Mode hors ligne
+    </div>
+    <!-- PAGE AUTH -->
+    <div id="auth-page" class="auth-page">
+        <div class="auth-background">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+        </div>
+        <div class="auth-box">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 30C20 25.5817 23.5817 22 28 22H52C56.4183 22 60 25.5817 60 30V70C60 74.4183 56.4183 78 52 78H28C23.5817 78 20 74.4183 20 70V30Z" fill="url(#gradient1)"/>
+                        <path d="M40 30C40 27.7909 41.7909 26 44 26H72C74.2091 26 76 27.7909 76 30V74C76 76.2091 74.2091 78 72 78H44C41.7909 78 40 76.2091 40 74V30Z" fill="url(#gradient2)" opacity="0.8"/>
+                        <defs>
+                            <linearGradient id="gradient1" x1="20" y1="22" x2="60" y2="78" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#FF6B35"/>
+                                <stop offset="1" stop-color="#FFD23F"/>
+                            </linearGradient>
+                            <linearGradient id="gradient2" x1="40" y1="26" x2="76" y2="78" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#06D6A0"/>
+                                <stop offset="1" stop-color="#4ECDC4"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1 class="logo-text">Benotude</h1>
+                <p class="logo-subtitle">Partageons nos connaissances</p>
+            </div>
+            <div class="esp-badge">
+                <span class="badge-icon">🎓</span>
+                <span>Plateforme d'entraide ESP</span>
+            </div>
+            <div class="tabs" role="tablist">
+                <button class="tab active" data-tab="login" role="tab" aria-selected="true">Connexion</button>
+                <button class="tab" data-tab="register" role="tab" aria-selected="false">Inscription</button>
+            </div>
+            <div id="login-section" class="form-section active" role="tabpanel">
+                <div id="login-message" class="message"></div>
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-email"><span class="label-icon">📧</span>Email Gmail</label>
+                        <input type="email" id="login-email" placeholder="votre.email@gmail.com" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password"><span class="label-icon">🔒</span>Mot de passe</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <span>Se connecter</span><span class="btn-icon">→</span>
+                    </button>
+                </form>
+            </div>
+            <div id="register-section" class="form-section" role="tabpanel" hidden>
+                <div id="register-message" class="message"></div>
+                <form id="register-form" class="auth-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-prenom">Prénom</label>
+                            <input type="text" id="reg-prenom" placeholder="Prénom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-nom">Nom</label>
+                            <input type="text" id="reg-nom" placeholder="Nom" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email"><span class="label-icon">📧</span>Email Gmail</label>
+                        <input type="email" id="reg-email" placeholder="votre.email@gmail.com" required autocomplete="email">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-dept">Département</label>
+                            <select id="reg-dept" required>
+                                <option value="">Sélectionnez...</option>
+                                <option value="GI">Génie Informatique</option>
+                                <option value="GC">Génie Civil</option>
+                                <option value="GM">Génie Mécanique</option>
+                                <option value="GE">Génie Électrique</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-niveau">Niveau</label>
+                            <select id="reg-niveau" required>
+                                <option value="">Sélectionnez...</option>
+                                <option value="L1">Licence 1</option>
+                                <option value="L2">Licence 2</option>
+                                <option value="L3">Licence 3</option>
+                                <option value="M1">Master 1</option>
+                                <option value="M2">Master 2</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password"><span class="label-icon">🔒</span>Mot de passe</label>
+                        <input type="password" id="reg-password" placeholder="Min 8 caractères" required autocomplete="new-password">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password2">Confirmer le mot de passe</label>
+                        <input type="password" id="reg-password2" placeholder="Confirmez" required autocomplete="new-password">
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="reg-terms" required>
+                        <label for="reg-terms">J'accepte les conditions d'utilisation</label>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <span>Créer mon compte</span><span class="btn-icon">→</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- APPLICATION -->
+    <div id="app" class="app" hidden>
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-top">
+                    <div class="app-logo">
+                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 12C8 10.3431 9.34315 9 11 9H21C22.6569 9 24 10.3431 24 12V28C24 29.6569 22.6569 31 21 31H11C9.34315 31 8 29.6569 8 28V12Z" fill="url(#g1)"/>
+                            <path d="M16 12C16 11.1046 16.8954 10.5 17.75 10.5H29C29.8284 10.5 30.5 11.1046 30.5 12V29.5C30.5 30.3954 29.8284 31 29 31H17.75C16.8954 31 16 30.3954 16 29.5V12Z" fill="url(#g2)" opacity="0.8"/>
+                            <defs>
+                                <linearGradient id="g1" x1="8" y1="9" x2="24" y2="31" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FF6B35"/><stop offset="1" stop-color="#FFD23F"/>
+                                </linearGradient>
+                                <linearGradient id="g2" x1="16" y1="10.5" x2="30.5" y2="31" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#06D6A0"/><stop offset="1" stop-color="#4ECDC4"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span>Benotude</span>
+                    </div>
+                    <div class="header-icons">
+                        <button class="icon-btn" data-page="messages" aria-label="Messages">
+                            <span class="icon">💬</span>
+                            <span class="notification-badge">3</span>
+                        </button>
+                        <button class="icon-btn" aria-label="Notifications">
+                            <span class="icon">🔔</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="global-search" placeholder="Rechercher un livre, un auteur..." autocomplete="off">
+                </div>
+            </div>
+        </header>
+        <main class="container">
+            <!-- PAGE ACCUEIL -->
+            <div id="page-accueil" class="page active">
+                <div class="section-header">
+                    <h2>Livres disponibles</h2>
+                    <button class="btn-secondary" id="refresh-books">
+                        <span>↻</span> Actualiser
+                    </button>
+                </div>
+                <div class="filters" id="filters"></div>
+                <div id="books-container" class="books-grid">
+                    <div class="empty-state" id="empty-books">
+                        <div class="empty-state-icon">📚</div>
+                        <p>Aucun livre disponible pour l'instant</p>
+                        <button class="btn-contact" onclick="showPage('publier')">
+                            Publier le premier livre
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- PAGE RECHERCHE -->
+            <div id="page-recherche" class="page">
+                <h2>Recherche avancée</h2>
+                <div class="search-advanced">
+                    <div class="search-grid">
+                        <div class="form-group">
+                            <label>Titre ou auteur</label>
+                            <input type="text" id="search-title" placeholder="Nom du livre...">
+                        </div>
+                        <div class="form-group">
+                            <label>Département</label>
+                            <select id="search-dept">
+                                <option value="">Tous</option>
+                                <option value="GI">Génie Informatique</option>
+                                <option value="GC">Génie Civil</option>
+                                <option value="GM">Génie Mécanique</option>
+                                <option value="GE">Génie Électrique</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Niveau</label>
+                            <select id="search-niveau">
+                                <option value="">Tous</option>
+                                <option value="L1">Licence 1</option>
+                                <option value="L2">Licence 2</option>
+                                <option value="L3">Licence 3</option>
+                                <option value="M1">Master 1</option>
+                                <option value="M2">Master 2</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Statut</label>
+                            <select id="search-status">
+                                <option value="">Tous</option>
+                                <option value="disponible">Disponible</option>
+                                <option value="emprunte">Emprunté</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-submit" id="search-btn">🔍 Rechercher</button>
+                </div>
+                <div id="search-results"></div>
+            </div>
+            <!-- PAGE PUBLIER -->
+            <div id="page-publier" class="page">
+                <div class="publish-container">
+                    <h2 class="page-title">📚 Publier un livre</h2>
+                    <form id="publish-form" class="publish-form">
+                        <div class="form-group">
+                            <label>Titre</label>
+                            <input type="text" id="publish-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Auteur</label>
+                            <input type="text" id="publish-author" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="publish-description" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Département</label>
+                            <select id="publish-dept" required>
+                                <option value="">Sélectionnez...</option>
+                                <option value="GI">Génie Informatique</option>
+                                <option value="GC">Génie Civil</option>
+                                <option value="GM">Génie Mécanique</option>
+                                <option value="GE">Génie Électrique</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Niveau</label>
+                            <select id="publish-niveau" required>
+                                <option value="">Sélectionnez...</option>
+                                <option value="L1">Licence 1</option>
+                                <option value="L2">Licence 2</option>
+                                <option value="L3">Licence 3</option>
+                                <option value="M1">Master 1</option>
+                                <option value="M2">Master 2</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-submit">Publier le livre</button>
+                    </form>
+                </div>
+            </div>
+            <!-- PAGE MESSAGES -->
+            <div id="page-messages" class="page">
+                <h2>Messages</h2>
+                <div id="messages-container"></div>
+            </div>
+            <!-- PAGE PROFIL -->
+            <div id="page-profil" class="page">
+                <div id="profile-content"></div>
+            </div>
+        </main>
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-page="accueil">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Accueil</span>
+            </button>
+            <button class="nav-item" data-page="recherche">
+                <span class="nav-icon">🔍</span>
+                <span class="nav-label">Recherche</span>
+            </button>
+            <button class="nav-item" data-page="publier">
+                <span class="nav-icon">➕</span>
+                <span class="nav-label">Publier</span>
+            </button>
+            <button class="nav-item" data-page="messages">
+                <span class="nav-icon">💬</span>
+                <span class="nav-label">Messages</span>
+            </button>
+            <button class="nav-item" data-page="profil">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Profil</span>
+            </button>
+        </nav>
+    </div>
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/books.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+    <script src="messaging.js"></script>
+    <!-- modal de confirmation de déconnexion -->
+    <div id="logout-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-icon">🔒</span>
+                <h3>Confirmer la déconnexion</h3>
+            </div>
+            <p>Entrez votre mot de passe :</p>
+            <input type="password" id="logout-password" placeholder="Mot de passe" />
+            <div class="modal-actions">
+                <button id="logout-confirm-btn" class="btn btn-primary">OK</button>
+                <button id="logout-cancel-btn" class="btn btn-secondary">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => console.log('✅ Service Worker enregistré:', registration.scope))
+                    .catch(error => console.error('❌ Erreur Service Worker:', error));
+            });
+        }
+        let deferredPrompt;
+        const installBanner = document.getElementById('install-banner');
+        const installButton = document.getElementById('install-button');
+        const dismissButton = document.getElementById('dismiss-install');
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            if (!localStorage.getItem('installDismissed')) {
+                installBanner.style.display = 'block';
+            }
+        });
+        installButton?.addEventListener('click', async () => {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            console.log(`Installation PWA : ${outcome}`);
+            deferredPrompt = null;
+            installBanner.style.display = 'none';
+        });
+        dismissButton?.addEventListener('click', () => {
+            installBanner.style.display = 'none';
+            localStorage.setItem('installDismissed', 'true');
+        });
+        const offlineIndicator = document.getElementById('offline-indicator');
+        window.addEventListener('online', () => {
+            offlineIndicator.style.display = 'none';
+            console.log('✅ En ligne');
+        });
+        window.addEventListener('offline', () => {
+            offlineIndicator.style.display = 'flex';
+            console.log('📡 Hors ligne');
+        });
+        if (!navigator.onLine) {
+            offlineIndicator.style.display = 'flex';
+        }
+    </script>
+</body>
+</html>

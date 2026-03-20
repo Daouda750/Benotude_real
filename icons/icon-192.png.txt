@@ -1,0 +1,23 @@
+Cette icône doit être créée avec un outil graphique.
+Pour générer les icônes PWA:
+
+1. Utilisez https://realfavicongenerator.net/
+2. Ou créez une image 512x512 avec votre logo
+3. Utilisez cet outil: https://www.pwabuilder.com/imageGenerator
+
+Caractéristiques requises:
+- Format: PNG
+- Taille: 192x192 pixels et 512x512 pixels
+- Fond: Couleur unie ou transparent
+- Logo: Centré, occupant 80% de l'espace
+- Couleurs: #FF6B35 (orange) et #06D6A0 (vert)
+
+SVG de base pour convertir:
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="100" fill="#FF6B35"/>
+  <g transform="translate(106, 106)">
+    <rect x="0" y="40" width="120" height="220" rx="20" fill="#FFFFFF" opacity="0.9"/>
+    <rect x="80" y="60" width="140" height="240" rx="20" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+  <text x="256" y="420" font-family="Arial, sans-serif" font-size="80" font-weight="bold" fill="white" text-anchor="middle">Benotude</text>
+</svg>
